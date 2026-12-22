@@ -7,10 +7,9 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import sax
-import ubcpdk
 
+from photonics.drawn_netlist import drawn_netlist
 from photonics.models import MODELS
-from photonics.optics import optics
 
 HEATERS = ("mix_in", "gain_top", "gain_bottom_upper", "gain_bottom_lower", "mix_out")
 
@@ -40,11 +39,7 @@ class SimulatedChip:
 @cache
 def transfer_function():
     """Compile the drawn circuit into a function of heater phases."""
-    ubcpdk.PDK.activate()
-    netlist = optics().get_netlist(recursive=True)
-    for cell in netlist.values():
-        cell["ports"] = {k: v for k, v in cell["ports"].items() if not k.startswith("e")}
-    circuit, _ = sax.circuit(netlist=netlist, models=MODELS)
+    circuit, _ = sax.circuit(netlist=drawn_netlist(), models=MODELS)
 
     @jax.jit
     def solve(phases, wl, width, thickness):

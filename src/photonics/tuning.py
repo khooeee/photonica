@@ -38,8 +38,14 @@ class Program:
         return aligned.real / self.shrink
 
 
-def tune(chip: SimulatedChip, matrix, seed: int = 0) -> Program:
-    """Adjust the settings until the chip's response matches `matrix`."""
+def tune(
+    chip: SimulatedChip, matrix, seed: int = 0, nearby: Program | None = None
+) -> Program:
+    """Adjust the settings until the chip's response matches `matrix`.
+
+    Starting from a `nearby` program keeps the heaters from jumping around when
+    the matrix changes only a little.
+    """
     matrix = np.asarray(matrix, dtype=float)
     shrink = FULL_SCALE / np.linalg.norm(matrix, 2)
     error, slope = _error_functions()
@@ -48,8 +54,10 @@ def tune(chip: SimulatedChip, matrix, seed: int = 0) -> Program:
     # Phases wrap around, so some starting points get stuck. Retry until one works.
     rng = np.random.default_rng(seed)
     best = None
-    for _ in range(STARTS):
+    for attempt_number in range(STARTS):
         start = rng.uniform(0, 2 * np.pi, len(HEATERS) + 3)
+        if nearby is not None and attempt_number == 0:
+            start = np.array([*nearby.phases, nearby.sender[1], *nearby.receiver])
         attempt = least_squares(
             error, start, jac=slope, args=known, xtol=1e-12, ftol=1e-12, gtol=1e-12
         )

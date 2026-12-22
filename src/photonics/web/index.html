@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light multiplier</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Light multiplier</h1>
+    <p>A simulated chip that multiplies with light. Brighter blue means more light.</p>
+  </header>
+
+  <svg id="chip" viewBox="-70 20 1290 370" role="img" aria-label="Light flowing through the chip"></svg>
+
+  <p id="verdict" role="status">Starting…</p>
+
+  <main>
+    <section>
+      <h2>Matrix you want</h2>
+      <div id="matrix" class="grid"></div>
+      <div id="presets" class="buttons"></div>
+    </section>
+
+    <section>
+      <h2>Inputs</h2>
+      <div id="inputs"></div>
+      <h2>Matrix the chip applies</h2>
+      <div id="applied" class="grid numbers"></div>
+    </section>
+
+    <section>
+      <h2>Heaters</h2>
+      <div id="heaters"></div>
+      <div class="buttons"><button id="tune" type="button">Tune for me</button></div>
+    </section>
+
+    <section>
+      <h2>Chip</h2>
+      <p id="chip-note"></p>
+      <div class="buttons">
+        <button id="flawed" type="button">Make a flawed chip</button>
+        <button id="perfect" type="button">Use a perfect chip</button>
+      </div>
+      <h2>Laser colour</h2>
+      <div id="colour"></div>
+      <p class="hint">Heaters are tuned at 1550 nm. Move away to see the answer drift.</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

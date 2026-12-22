@@ -7,8 +7,9 @@ Check command: `uv run pytest`. After changing the drawing or the simulation, al
 All in `src/photonics/`.
 
 - **Drawing:** `interferometer.py` (the repeated part), `flipped_splitter.py`, `optics.py` (light path), `layout.py` (adds fibre couplers, wires and pads), `design_rules.py`
-- **Simulation:** `coupler_data.py` (reads kit data), `models.py` (one function per drawn part), `simulated_chip.py` (builds the circuit from `optics.py`)
+- **Simulation:** `coupler_data.py` (reads kit data), `models.py` (one function per drawn part), `drawn_netlist.py` (reads the circuit from `optics.py`), `simulated_chip.py`, `light_map.py` (brightness inside the chip)
 - **Programming the chip:** `tuning.py` (matrix to heater settings), `realign.py` (other laser colours)
+- **Playground:** `playground.py` (local server), `playground_api.py` (what the page can ask), `web/` (the page)
 - **Results:** `study.py`, `accuracy_picture.py`, `chip_picture.py`, `style.py`, `cli.py`
 
 ## Watch out

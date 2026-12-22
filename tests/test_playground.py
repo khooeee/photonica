@@ -1,0 +1,106 @@
+import json
+import re
+import threading
+import urllib.error
+import urllib.request
+
+import numpy as np
+import pytest
+
+from photonics.light_map import NAMES, light_map
+from photonics.playground import FILES, WEB, make_server
+from photonics.simulated_chip import SimulatedChip
+
+MATRIX = [[0.5, -0.8], [0.3, 0.9]]
+INPUTS = [1, 0.5]
+
+
+@pytest.fixture(scope="module")
+def ask():
+    server = make_server(0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def send(path, body=None):
+        data = None if body is None else json.dumps(body).encode()
+        with urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}{path}", data) as reply:
+            return reply.read() if body is None else json.load(reply)
+
+    yield send
+    server.shutdown()
+    server.server_close()
+
+
+def run(ask, chip, program, tuned_chip=None, **changes):
+    request = {
+        "chip": chip,
+        "tunedChip": tuned_chip or chip,
+        "matrix": MATRIX,
+        "inputs": INPUTS,
+        "program": program,
+        "phases": program["phases"],
+        "wavelength": 1.55,
+    }
+    return ask("/api/run", {**request, **changes})
+
+
+def test_flawed_chip_is_wrong_until_tuned(ask):
+    perfect = ask("/api/chip", {"flawed": False})
+    program = ask("/api/tune", {"chip": perfect, "matrix": MATRIX})
+    result = run(ask, perfect, program)
+    np.testing.assert_allclose(result["correct"], [0.1, 0.75])
+    np.testing.assert_allclose(result["answer"], [0.1, 0.75], atol=1e-4)
+
+    flawed = {"width": 508.0, "thickness": 217.0, "offsets": [1.0, 2.0, 3.0, 4.0, 5.0]}
+    before = run(ask, flawed, program, tuned_chip=perfect)
+    assert np.abs(np.subtract(before["matrix"], MATRIX)).max() > 0.1
+    retuned = ask("/api/tune", {"chip": flawed, "matrix": MATRIX, "program": program})
+    np.testing.assert_allclose(run(ask, flawed, retuned)["matrix"], MATRIX, atol=1e-4)
+
+
+def test_small_matrix_changes_move_the_heaters_smoothly(ask):
+    chip = ask("/api/chip", {"flawed": False})
+    first = ask("/api/tune", {"chip": chip, "matrix": MATRIX})
+    nudged = [[0.51, -0.8], [0.3, 0.9]]
+    second = ask("/api/tune", {"chip": chip, "matrix": nudged, "program": first})
+    moved = np.angle(np.exp(1j * np.subtract(first["phases"], second["phases"])))
+    assert np.abs(moved).max() < 0.2
+
+
+def test_answer_drifts_gradually_with_laser_colour(ask):
+    chip = ask("/api/chip", {"flawed": False})
+    program = ask("/api/tune", {"chip": chip, "matrix": MATRIX})
+    errors = [
+        np.abs(np.subtract(run(ask, chip, program, wavelength=w)["matrix"], MATRIX)).max()
+        for w in (1.5505, 1.555, 1.57)
+    ]
+    assert errors[0] < 0.01 < errors[1] < errors[2]
+
+
+def test_empty_matrix_gets_a_clear_message(ask):
+    chip = ask("/api/chip", {"flawed": False})
+    with pytest.raises(urllib.error.HTTPError) as problem:
+        ask("/api/tune", {"chip": chip, "matrix": [[0, 0], [0, 0]]})
+    assert "isn't zero" in json.load(problem.value)["error"]
+
+
+def test_light_map_agrees_with_the_chip_outputs():
+    rng = np.random.default_rng(3)
+    chip = SimulatedChip(510, 217, rng.uniform(0, 6, 5))
+    phases, sent = rng.uniform(0, 6, 5), np.array([1, 0.5j])
+    light = light_map(chip, phases, sent)
+    inside = np.array([light["mix_out.upper_out"], light["mix_out.lower_out"]])
+    outputs = np.abs(chip.matrix(phases) @ sent) ** 2
+    lost_on_the_way_out = outputs / inside
+    assert lost_on_the_way_out[0] == pytest.approx(lost_on_the_way_out[1])
+    assert 0.85 < lost_on_the_way_out[0] < 1
+
+
+def test_page_matches_the_simulator(ask):
+    for path in FILES:
+        assert ask(path)
+    page, app = (WEB / "index.html").read_text(), (WEB / "app.js").read_text()
+    for name in re.findall(r'find\("([\w-]+)"\)', app):
+        assert f'id="{name}"' in page
+    view = (WEB / "chip_view.js").read_text()
+    for name in NAMES:
+        assert name.endswith("_arm") or f'"{name}"' in view

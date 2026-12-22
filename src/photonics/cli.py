@@ -1,4 +1,4 @@
-"""Command line: multiply with the simulated chip, or rebuild its files."""
+"""Command line: play with the simulated chip, multiply with it, or rebuild its files."""
 
 import argparse
 import warnings
@@ -11,13 +11,18 @@ def main() -> None:
     warnings.filterwarnings("ignore")
     parser = argparse.ArgumentParser(prog="photonics", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("play", help="open the playground in your browser")
     multiply = commands.add_parser("multiply", help="multiply a matrix by a vector")
     multiply.add_argument("matrix", help='two rows, for example "0.5 -0.8; 0.3 0.9"')
     multiply.add_argument("vector", help='two numbers, for example "1 0.5"')
     build = commands.add_parser("build", help="write the chip file and the pictures")
     build.add_argument("folder", type=Path, nargs="?", default=Path("results"))
     arguments = parser.parse_args()
-    if arguments.command == "multiply":
+    if arguments.command == "play":
+        from photonics.playground import play
+
+        play()
+    elif arguments.command == "multiply":
         _multiply(arguments.matrix, arguments.vector)
     else:
         _build(arguments.folder)

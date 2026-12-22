@@ -7,10 +7,13 @@ A chip that multiplies a 2×2 matrix by two numbers using light. This repo draws
 ## Try it
 
 ```bash
+uv run photonics play                                   # play with the chip in your browser
 uv run photonics multiply "0.5 -0.8; 0.3 0.9" "1 0.5"   # multiply with the simulated chip
 uv run photonics build                                  # rebuild the chip file and pictures
 uv run pytest                                           # run the checks
 ```
+
+In the playground, drag the matrix, inputs, heaters and laser colour, and watch the light move. Make a flawed chip to see its answers go wrong, then tune it.
 
 `results/matrix_chip.gds` is the chip file. Open it in [KLayout](https://www.klayout.de).
 
