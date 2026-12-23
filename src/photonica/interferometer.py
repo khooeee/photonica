@@ -3,7 +3,7 @@
 import gdsfactory as gf
 from gdsfactory.component import Component
 
-from photonics.flipped_splitter import flipped_splitter
+from photonica.flipped_splitter import flipped_splitter
 
 HEATER_LENGTH = 150.0
 

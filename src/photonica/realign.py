@@ -5,8 +5,8 @@ from dataclasses import replace
 import numpy as np
 from scipy.optimize import minimize_scalar
 
-from photonics.simulated_chip import SimulatedChip
-from photonics.tuning import Program
+from photonica.simulated_chip import SimulatedChip
+from photonica.tuning import Program
 
 
 def realign(program: Program, chip: SimulatedChip, matrix, wavelength: float) -> Program:

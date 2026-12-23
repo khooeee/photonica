@@ -8,7 +8,7 @@ from gdsfactory.component import Component
 from matplotlib.collections import PolyCollection
 from matplotlib.patches import Patch
 
-from photonics import style
+from photonica import style
 
 # Waveguides are 0.5 µm wide, too thin to see at this size, so they are thickened.
 LAYERS = (

@@ -5,8 +5,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from photonics import style
-from photonics.study import CHIPS, WAVELENGTHS, Study
+from photonica import style
+from photonica.study import CHIPS, WAVELENGTHS, Study
 
 
 def save_accuracy_picture(study: Study, path: Path) -> None:

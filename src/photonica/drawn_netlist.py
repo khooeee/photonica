@@ -2,7 +2,7 @@
 
 import ubcpdk
 
-from photonics.optics import optics
+from photonica.optics import optics
 
 
 def drawn_netlist() -> dict:

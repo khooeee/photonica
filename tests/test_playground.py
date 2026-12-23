@@ -7,9 +7,9 @@ import urllib.request
 import numpy as np
 import pytest
 
-from photonics.light_map import NAMES, light_map
-from photonics.playground import FILES, WEB, make_server
-from photonics.simulated_chip import SimulatedChip
+from photonica.light_map import NAMES, light_map
+from photonica.playground import FILES, WEB, make_server
+from photonica.simulated_chip import SimulatedChip
 
 MATRIX = [[0.5, -0.8], [0.3, 0.9]]
 INPUTS = [1, 0.5]

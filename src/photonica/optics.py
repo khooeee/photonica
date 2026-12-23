@@ -3,7 +3,7 @@
 import gdsfactory as gf
 from gdsfactory.component import Component, ComponentReference
 
-from photonics.interferometer import interferometer
+from photonica.interferometer import interferometer
 
 FIBRE_PITCH = 127.0  # spacing of a standard fibre array, µm
 STAGE_PITCH = 440.0  # distance between the three stages, µm

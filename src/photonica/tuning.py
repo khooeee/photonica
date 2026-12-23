@@ -8,7 +8,7 @@ import jax.numpy as jnp
 import numpy as np
 from scipy.optimize import least_squares
 
-from photonics.simulated_chip import HEATERS, SimulatedChip, transfer_function
+from photonica.simulated_chip import HEATERS, SimulatedChip, transfer_function
 
 # A passive chip can only dim light. The target is shrunk so its strongest
 # direction passes this fraction of the field, which leaves room for losses.

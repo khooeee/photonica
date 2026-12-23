@@ -3,7 +3,7 @@
 import gdsfactory as gf
 from gdsfactory.component import Component
 
-from photonics.optics import FIBRE_X, optics
+from photonica.optics import FIBRE_X, optics
 
 PAD_ROW = 300.0  # height of the pad rows above and below centre, µm
 PAD_SIDESTEP = 115.0  # sideways room for the second pair of lower pads, µm

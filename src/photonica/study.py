@@ -4,9 +4,9 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from photonics.realign import realign
-from photonics.simulated_chip import HEATERS, SimulatedChip
-from photonics.tuning import tune
+from photonica.realign import realign
+from photonica.simulated_chip import HEATERS, SimulatedChip
+from photonica.tuning import tune
 
 CHIPS = 40
 MATRICES_PER_CHIP = 4

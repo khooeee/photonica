@@ -4,7 +4,7 @@ import jax.numpy as jnp
 import sax
 from jax.scipy.ndimage import map_coordinates
 
-from photonics.coupler_data import THICKNESSES, WAVELENGTHS, WIDTHS, coupler_table
+from photonica.coupler_data import THICKNESSES, WAVELENGTHS, WIDTHS, coupler_table
 
 INDEX = 2.38  # effective index of the kit's 500 x 220 nm waveguide at 1.55 µm
 GROUP_INDEX = 4.30

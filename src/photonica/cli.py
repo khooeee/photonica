@@ -9,7 +9,7 @@ import numpy as np
 
 def main() -> None:
     warnings.filterwarnings("ignore")
-    parser = argparse.ArgumentParser(prog="photonics", description=__doc__)
+    parser = argparse.ArgumentParser(prog="photonica", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("play", help="open the playground in your browser")
     multiply = commands.add_parser("multiply", help="multiply a matrix by a vector")
@@ -19,7 +19,7 @@ def main() -> None:
     build.add_argument("folder", type=Path, nargs="?", default=Path("results"))
     arguments = parser.parse_args()
     if arguments.command == "play":
-        from photonics.playground import play
+        from photonica.playground import play
 
         play()
     elif arguments.command == "multiply":
@@ -29,8 +29,8 @@ def main() -> None:
 
 
 def _multiply(matrix_text: str, vector_text: str) -> None:
-    from photonics.simulated_chip import HEATERS, SimulatedChip
-    from photonics.tuning import tune
+    from photonica.simulated_chip import HEATERS, SimulatedChip
+    from photonica.tuning import tune
 
     matrix = np.array([[float(v) for v in row.split()] for row in matrix_text.split(";")])
     vector = np.array([float(v) for v in vector_text.split()])
@@ -47,11 +47,11 @@ def _multiply(matrix_text: str, vector_text: str) -> None:
 def _build(folder: Path) -> None:
     import ubcpdk
 
-    from photonics.accuracy_picture import save_accuracy_picture
-    from photonics.chip_picture import save_chip_picture
-    from photonics.design_rules import rule_violations
-    from photonics.layout import matrix_chip
-    from photonics.study import DRIVE_BITS, run_study
+    from photonica.accuracy_picture import save_accuracy_picture
+    from photonica.chip_picture import save_chip_picture
+    from photonica.design_rules import rule_violations
+    from photonica.layout import matrix_chip
+    from photonica.study import DRIVE_BITS, run_study
 
     ubcpdk.PDK.activate()
     folder.mkdir(parents=True, exist_ok=True)

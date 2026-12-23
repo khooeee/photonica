@@ -110,7 +110,7 @@ async function update({ tune = false } = {}) {
 
 async function ask(action, request) {
   const response = await fetch(`/api/${action}`, { method: "POST", body: JSON.stringify(request) })
-    .catch(() => { throw new Error("The simulator stopped. Start it again with: uv run photonics play"); });
+    .catch(() => { throw new Error("The simulator stopped. Start it again with: uv run photonica play"); });
   const answer = await response.json();
   if (!response.ok) throw new Error(answer.error);
   return answer;

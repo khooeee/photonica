@@ -1,10 +1,10 @@
-# Photonics
+# Photonica
 
-Check command: `uv run pytest`. After changing the drawing or the simulation, also run `uv run photonics build` and commit `results/`.
+Check command: `uv run pytest`. After changing the drawing or the simulation, also run `uv run photonica build` and commit `results/`.
 
 ## Code map
 
-All in `src/photonics/`.
+All in `src/photonica/`.
 
 - **Drawing:** `interferometer.py` (the repeated part), `flipped_splitter.py`, `optics.py` (light path), `layout.py` (adds fibre couplers, wires and pads), `design_rules.py`
 - **Simulation:** `coupler_data.py` (reads kit data), `models.py` (one function per drawn part), `drawn_netlist.py` (reads the circuit from `optics.py`), `simulated_chip.py`, `light_map.py` (brightness inside the chip)

@@ -6,7 +6,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from photonics.playground_api import new_chip, run_chip, tune_chip
+from photonica.playground_api import new_chip, run_chip, tune_chip
 
 WEB = Path(__file__).parent / "web"
 FILES = {

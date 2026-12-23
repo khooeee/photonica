@@ -1,4 +1,4 @@
-# Photonics
+# Photonica
 
 A chip that multiplies a 2×2 matrix by two numbers using light. This repo draws the chip and simulates it. Nothing has been manufactured yet.
 
@@ -7,9 +7,9 @@ A chip that multiplies a 2×2 matrix by two numbers using light. This repo draws
 ## Try it
 
 ```bash
-uv run photonics play                                   # play with the chip in your browser
-uv run photonics multiply "0.5 -0.8; 0.3 0.9" "1 0.5"   # multiply with the simulated chip
-uv run photonics build                                  # rebuild the chip file and pictures
+uv run photonica play                                   # play with the chip in your browser
+uv run photonica multiply "0.5 -0.8; 0.3 0.9" "1 0.5"   # multiply with the simulated chip
+uv run photonica build                                  # rebuild the chip file and pictures
 uv run pytest                                           # run the checks
 ```
 
@@ -44,4 +44,4 @@ The chip needs metal heaters and measures 1.44 × 0.73 mm. The regular [openEBL]
 
 ## Sources
 
-Parts come from [ubcpdk](https://github.com/gdsfactory/ubc). Splitter data and manufacturing limits come from the [SiEPIC EBeam kit](https://github.com/SiEPIC/SiEPIC_EBeam_PDK) (MIT, see `src/photonics/data/bdc/LICENSE.md`).
+Parts come from [ubcpdk](https://github.com/gdsfactory/ubc). Splitter data and manufacturing limits come from the [SiEPIC EBeam kit](https://github.com/SiEPIC/SiEPIC_EBeam_PDK) (MIT, see `src/photonica/data/bdc/LICENSE.md`).

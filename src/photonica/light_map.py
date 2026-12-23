@@ -7,9 +7,9 @@ import jax.numpy as jnp
 import numpy as np
 import sax
 
-from photonics.drawn_netlist import drawn_netlist
-from photonics.models import MODELS
-from photonics.simulated_chip import SimulatedChip
+from photonica.drawn_netlist import drawn_netlist
+from photonica.models import MODELS
+from photonica.simulated_chip import SimulatedChip
 
 BLOCKS = ("mix_in", "gain_top", "gain_bottom", "mix_out")
 # Inside a block: the two heated arms, then the two ways out.

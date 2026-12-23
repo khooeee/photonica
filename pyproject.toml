@@ -1,5 +1,5 @@
 [project]
-name = "photonics"
+name = "photonica"
 version = "0.1.0"
 description = "A programmable 2x2 optical matrix multiplier: chip drawing and simulation"
 requires-python = "==3.12.*"
@@ -8,7 +8,7 @@ dependencies = [
 ]
 
 [project.scripts]
-photonics = "photonics.cli:main"
+photonica = "photonica.cli:main"
 
 [dependency-groups]
 dev = ["pytest"]
@@ -18,7 +18,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/photonics"]
+packages = ["src/photonica"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

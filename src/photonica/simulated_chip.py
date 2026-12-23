@@ -8,8 +8,8 @@ import jax.numpy as jnp
 import numpy as np
 import sax
 
-from photonics.drawn_netlist import drawn_netlist
-from photonics.models import MODELS
+from photonica.drawn_netlist import drawn_netlist
+from photonica.models import MODELS
 
 HEATERS = ("mix_in", "gain_top", "gain_bottom_upper", "gain_bottom_lower", "mix_out")
 

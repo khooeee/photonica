@@ -4,11 +4,11 @@ from dataclasses import replace
 
 import numpy as np
 
-from photonics.light_map import light_map
-from photonics.realign import realign
-from photonics.simulated_chip import HEATERS, SimulatedChip
-from photonics.study import random_chip
-from photonics.tuning import Program, tune
+from photonica.light_map import light_map
+from photonica.realign import realign
+from photonica.simulated_chip import HEATERS, SimulatedChip
+from photonica.study import random_chip
+from photonica.tuning import Program, tune
 
 TUNED_WAVELENGTH = 1.55
 
