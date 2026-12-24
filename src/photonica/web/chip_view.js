@@ -1,7 +1,7 @@
 // Draws the chip and lights up each stretch of waveguide.
 // This is a simplified picture: the real chip loops the outputs back to the left.
 
-const SVG = "http://www.w3.org/2000/svg";
+import { add } from "./svg.js";
 
 // Where each block's arms start, and how far its arms sit from its centre line.
 const BLOCKS = { mix_in: [190, 200], gain_top: [480, 100], gain_bottom: [480, 300], mix_out: [790, 200] };
@@ -77,12 +77,5 @@ function armPath(x, y, side) {
 function label(svg, x, y, text, anchor, className = "") {
   const element = add(svg, "text", { x, y, "text-anchor": anchor, class: className });
   element.textContent = text;
-  return element;
-}
-
-function add(svg, tag, attributes) {
-  const element = document.createElementNS(SVG, tag);
-  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
-  svg.append(element);
   return element;
 }

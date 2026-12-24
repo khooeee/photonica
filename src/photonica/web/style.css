@@ -36,6 +36,41 @@ section h2:not(:first-child) { margin-top: 22px; }
 @keyframes flow { to { stroke-dashoffset: -30; } }
 @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
 
+[hidden] { display: none !important; }
+.views { justify-content: center; }
+button[aria-pressed="true"] { background: #333333; border-color: var(--muted); }
+
+.stage { position: relative; margin-top: 12px; }
+#real-chip {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  background: #0b0d10;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: none;
+}
+#real-chip:active { cursor: grabbing; }
+#real-chip path { vector-effect: non-scaling-stroke; stroke-linejoin: round; fill-rule: evenodd; }
+#real-chip text { fill: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; }
+.metal { fill: #c9a45c; fill-opacity: 0.2; stroke: #c9a45c; stroke-opacity: 0.5; stroke-width: 1; }
+.warm { fill: var(--heat); stroke: none; }
+.silicon { fill: #46505c; stroke: #46505c; stroke-width: 1.5; }
+.halo { fill: none; stroke: var(--light); stroke-width: 9; stroke-opacity: 0.25; }
+.lit { fill: #6db3ff; stroke: #6db3ff; stroke-width: 2; }
+#scale {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  border-bottom: 2px solid var(--text);
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+#parts { justify-content: center; }
+#caption { min-height: 22px; margin: 10px 0 14px; color: var(--muted); text-align: center; }
+
 #verdict { min-height: 24px; margin: 4px 0 18px; font-size: 18px; text-align: center; }
 
 main { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }

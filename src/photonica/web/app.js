@@ -1,6 +1,7 @@
 // Connects the controls to the simulator.
 
 import { createChipView } from "./chip_view.js";
+import { createRealView } from "./real_view.js";
 
 const FULL_TURN = 2 * Math.PI;
 const PRESETS = {
@@ -13,6 +14,8 @@ const HEATER_NAMES = ["1  Mix", "2  Scale path 1", "3  Scale path 2", "4  Scale 
 
 const find = (id) => document.getElementById(id);
 const drawChip = createChipView(find("chip"));
+let drawReal = null; // set the first time the real chip is shown
+let lastDrawn = null;
 
 const state = {
   matrix: [[0.5, -0.8], [0.3, 0.9]],
@@ -55,6 +58,8 @@ button(find("presets"), "Random", () => {
   setMatrix([[random(), random()], [random(), random()]]);
 });
 
+find("simple-tab").addEventListener("click", () => showView(false));
+find("real-tab").addEventListener("click", () => showView(true));
 find("tune").addEventListener("click", () => update({ tune: true }));
 find("flawed").addEventListener("click", () => changeChip(true));
 find("perfect").addEventListener("click", () => changeChip(false));
@@ -63,6 +68,26 @@ function setMatrix(matrix) {
   state.matrix = matrix.map((row) => [...row]);
   showControls();
   update({ tune: true });
+}
+
+async function showView(real) {
+  find("chip").toggleAttribute("hidden", real);
+  find("real").hidden = !real;
+  find("simple-tab").setAttribute("aria-pressed", String(!real));
+  find("real-tab").setAttribute("aria-pressed", String(real));
+  if (!real || drawReal) return;
+  find("caption").textContent = "Drawing the chip…";
+  drawReal = () => {}; // so a second click does not draw it twice
+  try {
+    const shapes = await ask("draw", {});
+    drawReal = createRealView(shapes, {
+      svg: find("real-chip"), parts: find("parts"), caption: find("caption"), scale: find("scale"),
+    });
+    if (lastDrawn) drawReal(lastDrawn);
+  } catch (problem) {
+    drawReal = null;
+    find("caption").textContent = problem.message;
+  }
 }
 
 // A new chip keeps the old heater settings, so you can see them go wrong.
@@ -126,7 +151,9 @@ function showControls() {
 function showResult({ matrix, answer, correct, light }) {
   showControls();
   matrix.flat().forEach((value, i) => { appliedCells[i].textContent = tidy(value); });
-  drawChip({ inputs: state.inputs, answer, light, phases: state.phases });
+  lastDrawn = { inputs: [...state.inputs], answer, light, phases: [...state.phases] };
+  drawChip(lastDrawn);
+  drawReal?.(lastDrawn);
 
   const error = Math.max(...answer.map((value, i) => Math.abs(value - correct[i])));
   const wanted = correct.map(tidy).join(" and ");

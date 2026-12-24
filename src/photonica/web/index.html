@@ -13,7 +13,21 @@
     <p>A simulated chip that multiplies with light. Brighter blue means more light.</p>
   </header>
 
+  <div class="buttons views">
+    <button id="simple-tab" type="button" aria-pressed="true">Simple picture</button>
+    <button id="real-tab" type="button" aria-pressed="false">Real chip</button>
+  </div>
+
   <svg id="chip" viewBox="-70 20 1290 370" role="img" aria-label="Light flowing through the chip"></svg>
+
+  <div id="real" hidden>
+    <div class="stage">
+      <svg id="real-chip" role="img" aria-label="The real chip drawing with light flowing through it"></svg>
+      <div id="scale"><span></span></div>
+    </div>
+    <div id="parts" class="buttons"></div>
+    <p id="caption"></p>
+  </div>
 
   <p id="verdict" role="status">Starting…</p>
 
