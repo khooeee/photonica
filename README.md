@@ -13,7 +13,7 @@ uv run photonica build                                  # rebuild the chip file 
 uv run pytest                                           # run the checks
 ```
 
-In the playground, drag the matrix, inputs, heaters and laser colour, and watch the light move. Make a flawed chip to see its answers go wrong, then tune it.
+In the playground, drag the matrix, inputs, heaters and laser colour, and watch the light move. Switch to **Real chip** to zoom around the actual drawing. Make a flawed chip to see its answers go wrong, then tune it.
 
 `results/matrix_chip.gds` is the chip file. Open it in [KLayout](https://www.klayout.de).
 

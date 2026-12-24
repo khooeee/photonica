@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import numpy as np
 
+from photonica.chip_shapes import chip_shapes
 from photonica.light_map import light_map
 from photonica.realign import realign
 from photonica.simulated_chip import HEATERS, SimulatedChip
@@ -21,6 +22,11 @@ def new_chip(request: dict) -> dict:
         "thickness": chip.thickness,
         "offsets": list(map(float, chip.offsets)),
     }
+
+
+def draw_chip(_: dict) -> dict:
+    """The outlines of the real chip."""
+    return chip_shapes()
 
 
 def tune_chip(request: dict) -> dict:

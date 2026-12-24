@@ -6,7 +6,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from photonica.playground_api import new_chip, run_chip, tune_chip
+from photonica.playground_api import draw_chip, new_chip, run_chip, tune_chip
 
 WEB = Path(__file__).parent / "web"
 FILES = {
@@ -14,8 +14,16 @@ FILES = {
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
     "/chip_view.js": ("chip_view.js", "text/javascript"),
+    "/real_view.js": ("real_view.js", "text/javascript"),
+    "/camera.js": ("camera.js", "text/javascript"),
+    "/svg.js": ("svg.js", "text/javascript"),
 }
-ACTIONS = {"/api/chip": new_chip, "/api/tune": tune_chip, "/api/run": run_chip}
+ACTIONS = {
+    "/api/chip": new_chip,
+    "/api/draw": draw_chip,
+    "/api/tune": tune_chip,
+    "/api/run": run_chip,
+}
 PORT = 8765
 
 

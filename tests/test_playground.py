@@ -95,7 +95,19 @@ def test_light_map_agrees_with_the_chip_outputs():
     assert 0.85 < lost_on_the_way_out[0] < 1
 
 
+def test_real_chip_outlines_cover_every_lit_path(ask):
+    shapes = ask("/api/draw", {})
+    assert set(shapes["light"]) == {*NAMES, "input_1", "input_2", "unused"}
+    assert all(path.startswith("M") for path in shapes["light"].values())
+    assert len(shapes["heaters"]) == 5
+    # Paths carrying different light must not have been joined together.
+    for name in NAMES:
+        if not name.startswith("mix_out.") or name.endswith("_arm"):
+            assert shapes["light"][name].count("M") == 1, name
+
+
 def test_page_matches_the_simulator(ask):
+    assert {name for name, _ in FILES.values()} == {file.name for file in WEB.iterdir()}
     for path in FILES:
         assert ask(path)
     page, app = (WEB / "index.html").read_text(), (WEB / "app.js").read_text()
