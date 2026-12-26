@@ -17,6 +17,7 @@ def main() -> None:
     multiply.add_argument("vector", help='two numbers, for example "1 0.5"')
     build = commands.add_parser("build", help="write the chip file and the pictures")
     build.add_argument("folder", type=Path, nargs="?", default=Path("results"))
+    commands.add_parser("train", help="train the digit reader again")
     arguments = parser.parse_args()
     if arguments.command == "play":
         from photonica.playground import play
@@ -24,6 +25,10 @@ def main() -> None:
         play()
     elif arguments.command == "multiply":
         _multiply(arguments.matrix, arguments.vector)
+    elif arguments.command == "train":
+        from photonica.digits.train import train
+
+        train(Path("build/mnist"))
     else:
         _build(arguments.folder)
 

@@ -2,6 +2,7 @@
 // This is a simplified picture: the real chip loops the outputs back to the left.
 
 import { add } from "./svg.js";
+import { tidy } from "./tidy.js";
 
 // Where each block's arms start, and how far its arms sit from its centre line.
 const BLOCKS = { mix_in: [190, 200], gain_top: [480, 100], gain_bottom: [480, 300], mix_out: [790, 200] };
@@ -63,8 +64,8 @@ export function createChipView(svg) {
       for (const part of parts) part.style.opacity = strength;
     }
     heaters.forEach((heater, i) => { heater.style.opacity = 0.3 + 0.7 * (phases[i] / (2 * Math.PI)); });
-    inputs.forEach((text, i) => { text.textContent = sent[i].toFixed(2); });
-    outputs.forEach((text, i) => { text.textContent = answer[i].toFixed(2); });
+    inputs.forEach((text, i) => { text.textContent = tidy(sent[i]); });
+    outputs.forEach((text, i) => { text.textContent = tidy(answer[i]); });
   };
 }
 

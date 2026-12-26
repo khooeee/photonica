@@ -6,23 +6,21 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from photonica.digits.digit_api import read_digit, replay_steps, sample_digit
 from photonica.playground_api import draw_chip, new_chip, run_chip, tune_chip
 
 WEB = Path(__file__).parent / "web"
-FILES = {
-    "/": ("index.html", "text/html"),
-    "/style.css": ("style.css", "text/css"),
-    "/app.js": ("app.js", "text/javascript"),
-    "/chip_view.js": ("chip_view.js", "text/javascript"),
-    "/real_view.js": ("real_view.js", "text/javascript"),
-    "/camera.js": ("camera.js", "text/javascript"),
-    "/svg.js": ("svg.js", "text/javascript"),
-}
+KINDS = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
+FILES = {f"/{file.name}": file for file in WEB.iterdir() if file.suffix in KINDS}
+FILES["/"] = WEB / "index.html"
 ACTIONS = {
     "/api/chip": new_chip,
     "/api/draw": draw_chip,
     "/api/tune": tune_chip,
     "/api/run": run_chip,
+    "/api/digits/sample": sample_digit,
+    "/api/digits/read": read_digit,
+    "/api/digits/steps": replay_steps,
 }
 PORT = 8765
 
@@ -34,8 +32,8 @@ class PlaygroundHandler(BaseHTTPRequestHandler):
         if self.path not in FILES:
             self._reply(404, b"Not found", "text/plain")
             return
-        name, kind = FILES[self.path]
-        self._reply(200, (WEB / name).read_bytes(), kind)
+        file = FILES[self.path]
+        self._reply(200, file.read_bytes(), KINDS[file.suffix])
 
     def do_POST(self) -> None:
         action = ACTIONS.get(self.path)
