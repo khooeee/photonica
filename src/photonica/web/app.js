@@ -2,6 +2,7 @@
 
 import { createChipView } from "./chip_view.js";
 import { ask, button, slider } from "./controls.js";
+import { exampleFromLink } from "./example_from_link.js";
 import { createRealView } from "./real_view.js";
 import { tidy } from "./tidy.js";
 
@@ -22,6 +23,7 @@ let lastDrawn = null;
 const state = {
   matrix: [[0.5, -0.8], [0.3, 0.9]],
   inputs: [1, 0.5],
+  ...exampleFromLink(location.hash),
   wavelength: 1.55,
   chip: null, // the manufactured chip
   program: null, // the result of the last tuning

@@ -13,7 +13,9 @@ uv run photonica build                                  # rebuild the chip file 
 uv run pytest                                           # run the checks
 ```
 
-In the playground, drag the matrix, inputs, heaters and laser colour, and watch the light move. Switch to **Real chip** to zoom around the actual drawing. Make a flawed chip to see its answers go wrong, then tune it.
+Start with **How it works**. Two waves add in one row and cancel in the other. Switch to **Column 2** to flip one input and move the dark output. Drag the sliders in either matrix to see how the answer changes. Each pass gives one column of the product.
+
+The waves show the ideal arithmetic. Choose **Try these numbers in Playground** to send the highlighted column through the simulated chip. Drag the matrix, inputs, heaters and laser colour, and watch the light move. Switch to **Real chip** to zoom around the actual drawing. Make a flawed chip to see its answers go wrong, then tune it.
 
 The **Digit reader** page puts the chip to work. Draw a number and a small AI guesses it, using the chip for all its multiplying. Replay the 592 steps one by one, let the heaters drift until it misreads, then tune it back.
 
@@ -52,6 +54,8 @@ The AI is already trained. `uv run photonica train` trains it again, which downl
 The chip needs metal heaters and measures 1.44 × 0.73 mm. The regular [openEBL](https://siepic.ca/openebl/) runs make silicon only, in a 0.605 × 0.41 mm space. Its [2024 heater run](https://github.com/SiEPIC/openEBL-2024-07-Si-Heaters) allowed 0.44 × 0.47 mm. This drawing fits neither.
 
 ## Sources
+
+For an experimental example of optical matrix multiplication with interferometers, see [Shen et al., Deep learning with coherent nanophotonic circuits](https://doi.org/10.1038/nphoton.2017.93).
 
 Parts come from [ubcpdk](https://github.com/gdsfactory/ubc). Splitter data and manufacturing limits come from the [SiEPIC EBeam kit](https://github.com/SiEPIC/SiEPIC_EBeam_PDK) (MIT, see `src/photonica/data/bdc/LICENSE.md`).
 
