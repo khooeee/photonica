@@ -1,0 +1,119 @@
+:root {
+  --blue: #62c6ff;
+  --gold: #ffb561;
+  --mint: #72e6bb;
+  --line: #33373d;
+  --muted: #a3aab4;
+  --card: #191b1f;
+  --scope: #101318;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+body { font-variant-numeric: tabular-nums; }
+.blue { color: var(--blue); }
+.gold { color: var(--gold); }
+header, .setup, .equation, .passes [role], .mixer > label, .power label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+h1 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.03em; }
+header { gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+.buttons { margin: 0; }
+#motion { min-width: 124px; }
+#motion::before { content: "Ⅱ"; margin-right: 8px; color: var(--mint); }
+.paused #motion::before { content: "▶"; font-size: 12px; }
+main { display: block; }
+section { padding: clamp(16px, 2.5vw, 30px); }
+.experiment { padding: 0; }
+.setup { padding: 22px; gap: 28px; }
+.equation { flex: 1; gap: 12px; text-align: center; }
+.equation > div { flex: 1; min-width: 0; }
+.equation > div:last-child { flex: 0.67; }
+.equation h2 { color: var(--muted); font-weight: 500; }
+.equation b { color: var(--text); }
+.equation > span { margin-top: 28px; font: 24px var(--mono); color: var(--muted); }
+
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  position: relative;
+  padding: 2px 8px;
+}
+.matrix::before, .matrix::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 5px;
+  border: 1.5px solid #717983;
+}
+.matrix::before { left: 0; border-right: none; }
+.matrix::after { right: 0; border-left: none; }
+.matrix label, .matrix output {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 16px var(--mono);
+  border-radius: 5px;
+  height: 48px;
+}
+.matrix label { flex-direction: column; gap: 1px; padding: 0 9px; background: #24282e; min-width: 0; }
+.matrix output { color: var(--mint); }
+.matrix .selected { background: #293740; box-shadow: inset 0 0 0 1px #475963; }
+#result .selected { background: #1e3934; box-shadow: inset 0 0 0 1px #336251; }
+.matrix .inactive { color: var(--muted); }
+input[type="range"] { margin: 0; width: 100%; cursor: pointer; accent-color: currentColor; color: inherit; }
+.matrix input { height: 17px; }
+.passes { width: 250px; }
+.passes [role] { padding: 3px; border-radius: 9px; background: var(--scope); }
+.passes button { flex: 1; color: var(--muted); border-color: transparent; }
+.passes button[aria-pressed="true"] { background: #353d47; color: white; }
+.passes button:hover { color: white; }
+p { margin: 0; color: var(--muted); }
+#tip { margin-top: 10px; font-size: 14px; }
+
+.explanation, .hardware { display: grid; gap: 32px; }
+.explanation { padding: 20px 26px; grid-template-columns: repeat(3, 1fr); font-size: 14px; }
+.explanation b { color: var(--text); font-weight: 600; }
+.hardware { margin-top: 18px; grid-template-columns: 1fr 1.1fr; }
+.hardware h2 { font-size: 21px; letter-spacing: -0.02em; }
+.hardware p { margin-bottom: 12px; }
+.hardware a { color: var(--blue); text-underline-offset: 4px; }
+.mixer { color: var(--blue); }
+.mixer > label { font-weight: 600; color: var(--text); }
+#degrees, #delay, #heated { color: var(--gold); }
+#delay { margin: 10px 0; }
+.device { display: grid; align-items: center; grid-template-columns: 18% 9% 33% 12% 28%; }
+.device .wave { height: 54px; }
+.fork { width: 100%; height: 108px; }
+#heated { border-top: 3px solid var(--gold); }
+.power label { flex-wrap: wrap; color: var(--text); height: 54px; align-content: center; font-size: 14px; }
+.power span { color: var(--mint); }
+.power meter { display: block; width: 100%; height: 14px; accent-color: var(--mint); }
+.mixer p { margin: 12px 0 0; font-size: 13px; }
+#transmission { color: var(--text); font-size: 15px; }
+
+@media (max-width: 920px) {
+  .setup { flex-direction: column; gap: 18px; }
+  .equation, .passes { width: 100%; }
+  .passes { display: flex; align-items: center; gap: 20px; }
+  .passes [role] { flex: none; }
+  #tip { margin: 0; }
+  .hardware { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 680px) {
+  body { padding: 14px; }
+  nav { gap: 14px; font-size: 14px; }
+  .setup { padding: 14px 8px; }
+  .equation { gap: 4px; }
+  .equation > span { font-size: 16px; }
+  .equation > div:last-child { flex: 0.9; }
+  .equation h2 { font-size: 12px; }
+  .matrix { gap: 2px; padding-inline: 4px; }
+  .matrix label, .matrix output { font-size: clamp(11px, 3vw, 15px); padding: 1px; }
+  .passes { display: block; padding: 0 4px; }
+  #tip { margin-top: 8px; }
+  .explanation { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+  .power label { font-size: clamp(10px, 3vw, 14px); }
+}

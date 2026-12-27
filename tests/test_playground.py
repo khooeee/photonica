@@ -106,7 +106,23 @@ def test_real_chip_outlines_cover_every_lit_path(ask):
             assert shapes["light"][name].count("M") == 1, name
 
 
-@pytest.mark.parametrize("page, app", [("index.html", "app.js"), ("digits.html", "digits.js")])
+def test_walkthrough_example_moves_the_dark_output(ask):
+    matrix = [[0.5, 0.5], [0.5, -0.5]]
+    chip = ask("/api/chip", {"flawed": False})
+    program = ask("/api/tune", {"chip": chip, "matrix": matrix})
+    for column, answer, dark_port in [
+        ([1, 1], [1, 0], "mix_out.lower_out"),
+        ([1, -1], [0, 1], "mix_out.upper_out"),
+    ]:
+        result = run(ask, chip, program, matrix=matrix, inputs=column)
+        np.testing.assert_allclose(result["answer"], answer, atol=1e-4)
+        assert result["light"][dark_port] < 1e-8
+
+
+@pytest.mark.parametrize(
+    "page, app",
+    [("index.html", "app.js"), ("multiply.html", "multiply.js"), ("digits.html", "digits.js")],
+)
 def test_page_has_everything_its_script_needs(page, app):
     html, script = (WEB / page).read_text(), (WEB / app).read_text()
     for name in re.findall(r'find\("([\w-]+)"\)', script):
