@@ -15,11 +15,19 @@ uv run pytest                                           # run the checks
 
 In the playground, drag the matrix, inputs, heaters and laser colour, and watch the light move. Switch to **Real chip** to zoom around the actual drawing. Make a flawed chip to see its answers go wrong, then tune it.
 
+The **Digit reader** page puts the chip to work. Draw a number and a small AI guesses it, using the chip for all its multiplying. Replay the 592 steps one by one, let the heaters drift until it misreads, then tune it back.
+
 `results/matrix_chip.gds` is the chip file. Open it in [KLayout](https://www.klayout.de).
 
 ## How it works
 
 Any matrix can be split into three steps: mix, scale, mix again. The chip does each step with the same part. It splits light in two, delays one half with a tiny heater, and recombines it. Five heaters set the matrix. The two input numbers are the strengths of two light beams, and a negative number is a beam with its wave flipped.
+
+### Reading digits
+
+The AI looks at a drawing as 8×8 squares. Round 1 turns the 64 squares into 32 clues, and round 2 turns the clues into 10 scores. Those two matrices are cut into 592 pieces of 2×2, and the chip does them one after another. Ordinary code does the rest: adding up the pieces, and keeping only the clues above zero.
+
+The AI is already trained. `uv run photonica train` trains it again, which downloads 60,000 handwritten digits.
 
 ## What the simulation shows
 
@@ -29,6 +37,7 @@ Any matrix can be split into three steps: mix, scale, mix again. The chip does e
 - 40 chips with random manufacturing errors were wrong at first. After tuning their heaters, all of them gave the right answers.
 - The heater electronics limit accuracy. Typical error is 0.64% with 8-bit control and 0.04% with 12-bit control.
 - One heater setting also works for nearby laser colours, with about 1% error at 2.5 nm away. Several colours could share one chip.
+- On 2,000 test digits, the tuned chip reads 97.8%, the same as ordinary code. An untuned flawed chip only guesses. Heaters that drift by 10° bring it down to about 93%, and 30° to about half.
 - A few matrices cannot be matched exactly because the splitters are not perfectly 50/50. `0 1; 0.5 0` is off by about 0.2%.
 
 ## What it leaves out
@@ -45,3 +54,5 @@ The chip needs metal heaters and measures 1.44 × 0.73 mm. The regular [openEBL]
 ## Sources
 
 Parts come from [ubcpdk](https://github.com/gdsfactory/ubc). Splitter data and manufacturing limits come from the [SiEPIC EBeam kit](https://github.com/SiEPIC/SiEPIC_EBeam_PDK) (MIT, see `src/photonica/data/bdc/LICENSE.md`).
+
+The handwritten digits are [MNIST](https://en.wikipedia.org/wiki/MNIST_database), by Yann LeCun, Corinna Cortes and Christopher Burges. 2,000 of them, shrunk to 8×8, are saved in `src/photonica/digits/digit_reader.npz`.

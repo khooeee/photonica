@@ -106,13 +106,24 @@ def test_real_chip_outlines_cover_every_lit_path(ask):
             assert shapes["light"][name].count("M") == 1, name
 
 
-def test_page_matches_the_simulator(ask):
-    assert {name for name, _ in FILES.values()} == {file.name for file in WEB.iterdir()}
-    for path in FILES:
+@pytest.mark.parametrize("page, app", [("index.html", "app.js"), ("digits.html", "digits.js")])
+def test_page_has_everything_its_script_needs(page, app):
+    html, script = (WEB / page).read_text(), (WEB / app).read_text()
+    for name in re.findall(r'find\("([\w-]+)"\)', script):
+        assert f'id="{name}"' in html
+    for name in re.findall(r'(?:href|src)="/?([\w.]+)"', html):
+        assert (WEB / name).exists()
+
+
+def test_every_web_file_is_served_and_its_imports_exist(ask):
+    assert {file.name for file in FILES.values()} == {file.name for file in WEB.iterdir()}
+    for path, file in FILES.items():
         assert ask(path)
-    page, app = (WEB / "index.html").read_text(), (WEB / "app.js").read_text()
-    for name in re.findall(r'find\("([\w-]+)"\)', app):
-        assert f'id="{name}"' in page
+        for name in re.findall(r'from "\./([\w.]+)"', file.read_text()):
+            assert (WEB / name).exists()
+
+
+def test_simple_picture_shows_every_lit_path():
     view = (WEB / "chip_view.js").read_text()
     for name in NAMES:
         assert name.endswith("_arm") or f'"{name}"' in view
