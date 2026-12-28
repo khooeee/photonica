@@ -2,6 +2,14 @@
 
 A chip that multiplies a 2×2 matrix by two numbers using light. This repo draws the chip and simulates it. Nothing has been manufactured yet.
 
+## Projects
+
+- [Playground](src/photonica/playground/) lets you tune the simulated chip and follow light through its paths.
+- [How it works](src/photonica/how_it_works/) shows how light waves multiply matrices and cancel each other out.
+- [Digit reader](src/photonica/digit_reader/) uses the chip to recognise handwritten numbers.
+
+Each project has its own `web/` folder for the page, scripts and styles. [Shared](src/photonica/shared/) holds the chip design, simulator and reusable controls. One [local server](src/photonica/server.py) runs all three projects.
+
 ![The chip](results/chip.png)
 
 ## Try it
@@ -57,6 +65,6 @@ The chip needs metal heaters and measures 1.44 × 0.73 mm. The regular [openEBL]
 
 For an experimental example of optical matrix multiplication with interferometers, see [Shen et al., Deep learning with coherent nanophotonic circuits](https://doi.org/10.1038/nphoton.2017.93).
 
-Parts come from [ubcpdk](https://github.com/gdsfactory/ubc). Splitter data and manufacturing limits come from the [SiEPIC EBeam kit](https://github.com/SiEPIC/SiEPIC_EBeam_PDK) (MIT, see `src/photonica/data/bdc/LICENSE.md`).
+Parts come from [ubcpdk](https://github.com/gdsfactory/ubc). Splitter data and manufacturing limits come from the [SiEPIC EBeam kit](https://github.com/SiEPIC/SiEPIC_EBeam_PDK) ([MIT licence](src/photonica/shared/data/bdc/LICENSE.md)).
 
-The handwritten digits are [MNIST](https://en.wikipedia.org/wiki/MNIST_database), by Yann LeCun, Corinna Cortes and Christopher Burges. 2,000 of them, shrunk to 8×8, are saved in `src/photonica/digits/digit_reader.npz`.
+The handwritten digits are [MNIST](https://en.wikipedia.org/wiki/MNIST_database), by Yann LeCun, Corinna Cortes and Christopher Burges. 2,000 of them, shrunk to 8×8, are saved in `src/photonica/digit_reader/digit_reader.npz`.

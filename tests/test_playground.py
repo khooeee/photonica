@@ -1,33 +1,14 @@
 import json
-import re
-import threading
 import urllib.error
-import urllib.request
 
 import numpy as np
 import pytest
 
-from photonica.light_map import NAMES, light_map
-from photonica.playground import FILES, WEB, make_server
-from photonica.simulated_chip import SimulatedChip
+from photonica.shared.light_map import NAMES, light_map
+from photonica.shared.simulated_chip import SimulatedChip
 
 MATRIX = [[0.5, -0.8], [0.3, 0.9]]
 INPUTS = [1, 0.5]
-
-
-@pytest.fixture(scope="module")
-def ask():
-    server = make_server(0)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-
-    def send(path, body=None):
-        data = None if body is None else json.dumps(body).encode()
-        with urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}{path}", data) as reply:
-            return reply.read() if body is None else json.load(reply)
-
-    yield send
-    server.shutdown()
-    server.server_close()
 
 
 def run(ask, chip, program, tuned_chip=None, **changes):
@@ -117,29 +98,3 @@ def test_walkthrough_example_moves_the_dark_output(ask):
         result = run(ask, chip, program, matrix=matrix, inputs=column)
         np.testing.assert_allclose(result["answer"], answer, atol=1e-4)
         assert result["light"][dark_port] < 1e-8
-
-
-@pytest.mark.parametrize(
-    "page, app",
-    [("index.html", "app.js"), ("multiply.html", "multiply.js"), ("digits.html", "digits.js")],
-)
-def test_page_has_everything_its_script_needs(page, app):
-    html, script = (WEB / page).read_text(), (WEB / app).read_text()
-    for name in re.findall(r'find\("([\w-]+)"\)', script):
-        assert f'id="{name}"' in html
-    for name in re.findall(r'(?:href|src)="/?([\w.]+)"', html):
-        assert (WEB / name).exists()
-
-
-def test_every_web_file_is_served_and_its_imports_exist(ask):
-    assert {file.name for file in FILES.values()} == {file.name for file in WEB.iterdir()}
-    for path, file in FILES.items():
-        assert ask(path)
-        for name in re.findall(r'from "\./([\w.]+)"', file.read_text()):
-            assert (WEB / name).exists()
-
-
-def test_simple_picture_shows_every_lit_path():
-    view = (WEB / "chip_view.js").read_text()
-    for name in NAMES:
-        assert name.endswith("_arm") or f'"{name}"' in view

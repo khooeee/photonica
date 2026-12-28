@@ -1,0 +1,10 @@
+#chip { display: block; width: 100%; margin-top: 12px; }
+#chip text { fill: var(--text); font-size: 17px; font-variant-numeric: tabular-nums; }
+#chip .name { fill: var(--muted); font-size: 14px; }
+.guide { fill: none; stroke: var(--line); stroke-width: 6; }
+.beam { fill: none; stroke: var(--light); stroke-width: 6; }
+.flow { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 4 26; animation: flow 0.9s linear infinite; }
+.heater { stroke: var(--heat); stroke-width: 8; }
+.dump { fill: var(--line); }
+@keyframes flow { to { stroke-dashoffset: -30; } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
