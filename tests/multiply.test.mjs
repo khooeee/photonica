@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { exampleFromLink } from "../src/photonica/web/example_from_link.js";
-import { exitPowers, multiply } from "../src/photonica/web/optical_math.js";
+import { exampleFromLink } from "../src/photonica/playground/web/example_from_link.js";
+import { exitPowers, multiply } from "../src/photonica/how_it_works/web/optical_math.js";
 
 test("flipping one input swaps which output goes dark", () => {
   const product = multiply([[0.5, 0.5], [0.5, -0.5]], [[1, 1], [1, -1]]);

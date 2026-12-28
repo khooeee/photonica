@@ -20,13 +20,13 @@ def main() -> None:
     commands.add_parser("train", help="train the digit reader again")
     arguments = parser.parse_args()
     if arguments.command == "play":
-        from photonica.playground import play
+        from photonica.server import play
 
         play()
     elif arguments.command == "multiply":
         _multiply(arguments.matrix, arguments.vector)
     elif arguments.command == "train":
-        from photonica.digits.train import train
+        from photonica.digit_reader.train import train
 
         train(Path("build/mnist"))
     else:
@@ -34,8 +34,8 @@ def main() -> None:
 
 
 def _multiply(matrix_text: str, vector_text: str) -> None:
-    from photonica.simulated_chip import HEATERS, SimulatedChip
-    from photonica.tuning import tune
+    from photonica.shared.simulated_chip import HEATERS, SimulatedChip
+    from photonica.shared.tuning import tune
 
     matrix = np.array([[float(v) for v in row.split()] for row in matrix_text.split(";")])
     vector = np.array([float(v) for v in vector_text.split()])
@@ -52,11 +52,11 @@ def _multiply(matrix_text: str, vector_text: str) -> None:
 def _build(folder: Path) -> None:
     import ubcpdk
 
-    from photonica.accuracy_picture import save_accuracy_picture
-    from photonica.chip_picture import save_chip_picture
-    from photonica.design_rules import rule_violations
-    from photonica.layout import matrix_chip
-    from photonica.study import DRIVE_BITS, run_study
+    from photonica.shared.accuracy_picture import save_accuracy_picture
+    from photonica.shared.chip_picture import save_chip_picture
+    from photonica.shared.design_rules import rule_violations
+    from photonica.shared.layout import matrix_chip
+    from photonica.shared.study import DRIVE_BITS, run_study
 
     ubcpdk.PDK.activate()
     folder.mkdir(parents=True, exist_ok=True)

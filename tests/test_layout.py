@@ -2,9 +2,9 @@ import gdsfactory as gf
 import pytest
 import ubcpdk
 
-from photonica.design_rules import rule_violations
-from photonica.interferometer import interferometer
-from photonica.layout import matrix_chip
+from photonica.shared.design_rules import rule_violations
+from photonica.shared.interferometer import interferometer
+from photonica.shared.layout import matrix_chip
 
 ubcpdk.PDK.activate()
 

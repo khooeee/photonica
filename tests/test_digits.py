@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 from drawn_digits import DRAWN_DIGITS
 
-from photonica.digits.chip_network import PERFECT, chip_steps, network_on_chip
-from photonica.digits.digit_api import read_digit, replay_steps, sample_digit
-from photonica.digits.network import trained_network, unseen_digits
+from photonica.digit_reader.api import read_digit, replay_steps
+from photonica.digit_reader.chip_network import PERFECT, chip_steps, network_on_chip
+from photonica.digit_reader.network import trained_network, unseen_digits
 
 FLAWED = (508.0, 217.0, (1.0, 2.0, 3.0, 4.0, 5.0))
 
@@ -46,10 +46,12 @@ def test_empty_and_broken_drawings():
         read_digit(request(picture=[1, 2, 3]))
 
 
-def test_sample_digit_can_be_read_back():
-    sample = sample_digit({})
+def test_sample_digit_can_be_read_back(ask):
+    chip = ask("/api/chip", {"flawed": False})
+    sample = ask("/api/digits/sample", {})
     assert 0 <= sample["label"] <= 9
-    assert read_digit(request(picture=sample["picture"]))["picture"] == sample["picture"]
+    answer = ask("/api/digits/read", {"chip": chip, "tunedChip": chip, "picture": sample["picture"]})
+    assert answer["picture"] == sample["picture"]
 
 
 @pytest.mark.parametrize("chip", [PERFECT, FLAWED])

@@ -1,22 +1,28 @@
 # Photonica
 
-Check command: `uv run pytest`. After changing the drawing or the simulation, also run `uv run photonica build` and commit `results/`.
+Run `uv run pytest` and `node --test tests/multiply.test.mjs`. After changing the drawing or the simulation, also run `uv run photonica build` and commit `results/`.
 
 ## Code map
 
-All in `src/photonica/`.
+All paths start at `src/photonica/`. The command line is in `cli.py`. The local server in `server.py` connects all three pages to their APIs and serves the scripts and styles in each `web/` folder.
 
-- **Drawing:** `interferometer.py` (the repeated part), `flipped_splitter.py`, `optics.py` (light path), `layout.py` (adds fibre couplers, wires and pads), `design_rules.py`
-- **Simulation:** `coupler_data.py` (reads kit data), `models.py` (one function per drawn part), `drawn_netlist.py` (reads the circuit from `optics.py`), `simulated_chip.py`, `light_map.py` (brightness inside the chip)
-- **Programming the chip:** `tuning.py` (matrix to heater settings), `realign.py` (other laser colours)
-- **Playground:** `playground.py` (local server), `playground_api.py` (what the page can ask), `chip_shapes.py` (real outlines matched to the light inside them), `web/index.html` and `web/app.js` (the page), `web/chip_view.js` (simple picture), `web/real_view.js` and `web/camera.js` (real chip), `web/controls.js` (shared buttons and sliders)
-- **How it works:** `web/multiply.html` and `web/multiply.js` (two matrices and a heater), `web/optical_math.js` (wave contributions and exit power), `web/wave.js` (animated waves), `web/example_from_link.js` (send one column to Playground). Check the maths with `node --test tests/multiply.test.mjs`.
-- **Digit reader:** `digits/picture.py` (drawing to 8×8 squares), `digits/network.py` (the AI), `digits/train.py`, `digits/chip_network.py` (splits the AI into 2×2 steps for the chip), `digits/digit_api.py` (what the page can ask), `web/digits.html` and `web/digits.js` (the page), `web/drawing_pad.js`, `web/digit_bars.js`, `web/squares.js`, `web/replay.js` (step by step)
-- **Results:** `study.py`, `accuracy_picture.py`, `chip_picture.py`, `style.py`, `cli.py`
+Each project has its own `web/index.html`, `web/app.js` and `web/style.css`.
+
+- **Playground** in `playground/` uses `api.py` for chip requests and `chip_shapes.py` for the outlines. The real chip view lives in `web/real_view.js` and `web/camera.js`. The example from How it works arrives through `web/example_from_link.js`.
+- **How it works** in `how_it_works/` runs in the browser. See `web/optical_math.js` for the matrix and heater maths, and `web/wave.js` and `web/waves.css` for animation.
+- **Digit reader** in `digit_reader/` uses `api.py` for requests, `picture.py` for 8×8 inputs, `network.py` and `train.py` for the AI, and `chip_network.py` for 2×2 steps. See `web/drawing_pad.js`, `web/squares.js`, `web/digit_bars.js` and `web/replay.js` for drawing and replay.
+
+### Shared code in `shared/`
+
+- **Drawing** uses `interferometer.py` for the repeated part, `flipped_splitter.py`, `optics.py` for the light path, `layout.py` for fibre couplers, wires and pads, and `design_rules.py` for checks.
+- **Simulation** uses `coupler_data.py` to read kit data, `models.py` for each drawn part, `drawn_netlist.py` to read the circuit from `optics.py`, `simulated_chip.py` for the chip and `light_map.py` for brightness inside it.
+- **Programming** uses `tuning.py` for heater settings and `realign.py` for other laser colours.
+- **Web** uses `new_chip.py` to make simulated chips, `web/chip_view.js` and `web/chip_view.css` for the simple picture, `web/controls.js` for buttons, sliders and requests, and `web/style.css` for common styles.
+- **Results** use `study.py`, `accuracy_picture.py`, `chip_picture.py` and `style.py`.
 
 ## Watch out
 
-- The simulation follows connections, not shapes. Waveguides that cross by mistake still simulate correctly, so always run `design_rules.py` after moving anything.
+- The simulation follows connections, not shapes. Waveguides that cross by mistake still simulate correctly, so always run `shared/design_rules.py` after moving anything.
 - The top and bottom paths must stay the same length, or the chip only works at one colour.
-- `digits/digit_reader.npz` is made by `uv run photonica train`. Don't edit it by hand.
-- A new drawn part needs a function of the same name in `models.py`.
+- `digit_reader/digit_reader.npz` is made by `uv run photonica train`. Don't edit it by hand.
+- A new drawn part needs a function of the same name in `shared/models.py`.

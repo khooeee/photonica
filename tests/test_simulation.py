@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from photonica.simulated_chip import HEATERS, SimulatedChip
-from photonica.tuning import tune
+from photonica.shared.simulated_chip import HEATERS, SimulatedChip
+from photonica.shared.tuning import tune
 
 MATRICES = {
     "identity": [[1, 0], [0, 1]],
@@ -37,7 +37,7 @@ def test_chip_never_creates_light():
 
 
 def test_light_travels_both_ways_equally_well_through_a_splitter():
-    from photonica.models import ebeam_bdc_te1550
+    from photonica.shared.models import ebeam_bdc_te1550
 
     paths = ebeam_bdc_te1550()
     for start, end in (("o1", "o3"), ("o1", "o4"), ("o2", "o3"), ("o2", "o4")):
