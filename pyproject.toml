@@ -3,6 +3,8 @@ name = "photonica"
 version = "0.1.0"
 description = "A programmable 2x2 optical matrix multiplier: chip drawing and simulation"
 requires-python = "==3.12.*"
+license = "MIT"
+license-files = ["LICENSE", "src/photonica/shared/data/bdc/LICENSE.md"]
 dependencies = [
     "ubcpdk>=3.3.5",
 ]

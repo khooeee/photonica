@@ -68,3 +68,7 @@ For an experimental example of optical matrix multiplication with interferometer
 Parts come from [ubcpdk](https://github.com/gdsfactory/ubc). Splitter data and manufacturing limits come from the [SiEPIC EBeam kit](https://github.com/SiEPIC/SiEPIC_EBeam_PDK) ([MIT licence](src/photonica/shared/data/bdc/LICENSE.md)).
 
 The handwritten digits are [MNIST](https://en.wikipedia.org/wiki/MNIST_database), by Yann LeCun, Corinna Cortes and Christopher Burges. 2,000 of them, shrunk to 8×8, are saved in `src/photonica/digit_reader/digit_reader.npz`.
+
+## Licence
+
+[MIT](LICENSE). The bundled splitter data keeps its own [MIT licence](src/photonica/shared/data/bdc/LICENSE.md).
